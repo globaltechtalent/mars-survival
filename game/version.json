@@ -1,1 +1,1 @@
-{"version": 9, "versionCode": 9, "versionName": "0.9", "name": "Mars Survival", "notes": "v0.9: ground embedded in update (cannot fail), finer real soil detail, models preload at menu + retry, no silent fallback"}
+{"version": 10, "versionCode": 10, "versionName": "0.10", "name": "Mars Survival", "notes": "v0.10: fast loading - critical path ground+astronaut only, rocket/alien lazy background, IndexedDB model cache (download once), jsDelivr CDN, compressed ground"}
