@@ -42,7 +42,7 @@ canvas{display:block}
 /* ---------- Menu / panels ---------- */
 .panel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
  padding:26px;text-align:center;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.78)),
- url(https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game/icon.png) center/cover}
+ url(https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game/icon.jpg) center/cover}
 h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #000}
 .sub{opacity:.92;margin:6px 0 18px}
 .bigbtn{background:#e65100;color:#fff;border:0;border-radius:30px;padding:15px 52px;font-size:19px;
@@ -70,7 +70,7 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
   <button class="bigbtn" id="playBtn">▶ PLAY — CHAPTER 1</button>
   <button class="ghostbtn" id="chaptersBtn">CHAPTERS</button>
   <button class="ghostbtn" id="settingsBtn">SETTINGS</button>
-  <div class="ver">Version <span id="verNum">0.6</span> · <span id="status">Checking for updates…</span></div>
+  <div class="ver">Version <span id="verNum">0.7</span> · <span id="status">Checking for updates…</span></div>
 </div>
 
 <div id="hud">
@@ -165,7 +165,7 @@ document.querySelectorAll('[data-close]').forEach(function(b){
    is false, which silently blocked updates. */
 (function(){
   var UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
-  var LOCAL_CODE=6; /* bundled version code */
+  var LOCAL_CODE=7; /* bundled version code */
   function codeOf(v){
     if(v==null) return 0;
     if(typeof v==='object'){
@@ -225,9 +225,11 @@ document.querySelectorAll('[data-close]').forEach(function(b){
   window.__checkUpdate=checkUpdate;
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 
 /* ================= State ================= */
 const S = {
@@ -373,6 +375,27 @@ function groundHeight(x,z){
   return h;
 }
 window.__groundHeight=groundHeight;
+/* ===== Approved Claude models, lightened+compressed for mobile =====
+   rocket 15MB->0.8MB, astronaut 6.6MB->0.3MB, alien 4.5MB->0.22MB
+   (Draco + decimated + smaller textures; shape/colour kept).
+   Procedural versions remain as offline fallback. */
+const MODEL_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game/models/';
+let modelTemplates={};
+function loadModels(){
+  const draco=new DRACOLoader();
+  draco.setDecoderPath('https://unpkg.com/three@0.160.0/examples/jsm/libs/draco/gltf/');
+  const loader=new GLTFLoader(); loader.setDRACOLoader(draco);
+  const one=name=>new Promise(res=>{
+    loader.load(MODEL_BASE+name+'.glb',g=>{
+      g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+      modelTemplates[name]=g.scene; res(true);
+    },undefined,()=>res(false));
+  });
+  return Promise.race([
+    Promise.all([one('rocket'),one('astronaut'),one('alien')]),
+    new Promise(r=>setTimeout(()=>r(null),15000))
+  ]).then(()=>{window.__models=Object.keys(modelTemplates);});
+}
 
 function buildWorld(){
   scene=new THREE.Scene();
@@ -431,6 +454,16 @@ function buildWorld(){
 }
 function buildRocket(){
   // ONE rocket for every stage — crashed, tilted, small fire glow inside
+  if(modelTemplates.rocket){
+    const g=new THREE.Group();
+    const m=modelTemplates.rocket.clone(true);
+    m.scale.setScalar(2.1); /* 7.1m model -> ~15m rocket */
+    g.add(m);
+    const fire=new THREE.PointLight(0xff7043,14,16); fire.position.set(0,2.2,3.4); g.add(fire);
+    g.userData.fire=fire;
+    g.position.copy(rocketPos); g.rotation.z=0.10; g.rotation.x=-0.05;
+    scene.add(g); window.__rocket=g; return;
+  }
   const g=new THREE.Group();
   const body=cyl(1.5,1.7,9,0xf2f2f2,0,4.5,0,26); g.add(body);
   const nose=new THREE.Mesh(new THREE.ConeGeometry(1.5,3.2,26),mat(0xe65100,.5,.3));
@@ -450,6 +483,15 @@ function buildRocket(){
 }
 function buildPlayer(){
   player=new THREE.Group();
+  if(modelTemplates.astronaut){
+    const m=modelTemplates.astronaut.clone(true);
+    m.rotation.y=Math.PI; /* model front +Z -> game forward -Z */
+    player.add(m); playerParts.model=m;
+    const gun=box(.09,.14,.62,0x263238,.34,1.02,-.34); player.add(gun);
+    playerParts.gun=gun;
+    for(const k of ['armL','armR','legL','legR'])playerParts[k]=new THREE.Group();
+    player.position.set(0,0,6); scene.add(player); return;
+  }
   const suit=0xf5f5f5, accent=0xe65100;
   const torso=box(.62,.78,.4,suit,0,1.18,0); player.add(torso);
   player.add(box(.5,.34,.16,accent,0,1.28,-.27));                 // chest pack front
@@ -531,6 +573,17 @@ function checkAlienBases(){
   }
 }
 function spawnAlien(x,z,base){
+  if(modelTemplates.alien){
+    const g=new THREE.Group();
+    const m=modelTemplates.alien.clone(true);
+    m.rotation.y=Math.PI; m.scale.setScalar(1.25);
+    g.add(m);
+    g.position.set(x,groundHeight(x,z),z); scene.add(g);
+    const dummy=()=>new THREE.Group();
+    aliens.push({g,model:m,hp:60,aL:dummy(),aR:dummy(),lL:dummy(),lR:dummy(),
+      attackCd:0,phase:Math.random()*6,base:base||null,home:{x,z}});
+    return;
+  }
   const g=new THREE.Group();
   const body=sph(.72,0x311b4d,0,1.05,0); body.scale.set(1,1.25,.9); g.add(body);
   const head=sph(.46,0x45235f,0,2.05,0); head.scale.set(.9,1.15,1.1); g.add(head);
@@ -721,6 +774,8 @@ function animate(){
       if(rr>WORLD){player.position.multiplyScalar(WORLD/rr);}
       player.rotation.y=Math.atan2(-vx,-vz);
       const sw=Math.sin(t*(running?13:9))*.65;
+      if(playerParts.model){playerParts.model.position.y=Math.abs(Math.sin(t*(running?13:9)))*.07;
+        playerParts.model.rotation.z=Math.sin(t*(running?13:9))*.045;}
       playerParts.legL.rotation.x=sw; playerParts.legR.rotation.x=-sw;
       playerParts.armL.rotation.x=-sw*.8;
       if(fireCooldown<=0)playerParts.armR.rotation.x=sw*.8;
@@ -769,6 +824,8 @@ function animate(){
         a.g.rotation.y=Math.atan2(-to.x,-to.z);
         const sw=Math.sin(t*8+a.phase)*.55;
         a.lL.rotation.x=sw;a.lR.rotation.x=-sw;a.aL.rotation.x=-sw;a.aR.rotation.x=sw;
+        if(a.model){a.model.position.y=Math.abs(Math.sin(t*8+a.phase))*.12;
+          a.model.rotation.x=Math.sin(t*8+a.phase)*.06;}
         if(Math.random()<dt*.12)sfx.alien();
       }
       a.g.position.y=groundHeight(a.g.position.x,a.g.position.z);
@@ -827,7 +884,7 @@ window.__startGame=async()=>{
       renderer.setPixelRatio(Math.min(devicePixelRatio,S.quality==='high'?2:1.25));
       renderer.shadowMap.enabled=S.quality==='high';
       $('scene').appendChild(renderer.domElement);
-      clock=new THREE.Clock(); await loadGroundData(); buildWorld(); animate();
+      clock=new THREE.Clock(); await Promise.all([loadGroundData(),loadModels()]); buildWorld(); animate();
       addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;
         camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
     }
