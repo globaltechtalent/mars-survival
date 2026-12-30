@@ -70,7 +70,7 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
   <button class="bigbtn" id="playBtn">▶ PLAY — CHAPTER 1</button>
   <button class="ghostbtn" id="chaptersBtn">CHAPTERS</button>
   <button class="ghostbtn" id="settingsBtn">SETTINGS</button>
-  <div class="ver">Version <span id="verNum">0.2</span> · <span id="status">Checking for updates…</span></div>
+  <div class="ver">Version <span id="verNum">0.3</span> · <span id="status">Checking for updates…</span></div>
 </div>
 
 <div id="hud">
@@ -137,6 +137,27 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
 
 <div id="loading"><div>🚀 Loading Mars…</div><div id="loadMsg" style="font-size:13px;opacity:.8"></div></div>
 
+<script>
+// Plain wiring first: PLAY must never show "Coming Soon" or do nothing,
+// even while the 3D engine is still downloading.
+window.__playQueued=false;
+document.getElementById('playBtn').addEventListener('click',function(){
+  if(window.__startGame){window.__startGame();return;}
+  window.__playQueued=true;
+  var l=document.getElementById('loading');l.style.display='flex';
+  document.getElementById('loadMsg').textContent='Loading 3D engine (internet needed first time)…';
+  setTimeout(function(){if(window.__playQueued&&!window.__startGame){
+    document.getElementById('loadMsg').textContent='Still loading — check internet, then tap PLAY again.';
+    l.style.display='none';window.__playQueued=false;}},15000);
+});
+document.getElementById('chaptersBtn').addEventListener('click',function(){
+  document.getElementById('chaptersSheet').style.display='flex';});
+document.getElementById('settingsBtn').addEventListener('click',function(){
+  document.getElementById('settingsSheet').style.display='flex';});
+document.querySelectorAll('[data-close]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.getElementById(b.dataset.close).style.display='none';});});
+</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -582,7 +603,7 @@ function drawMinimap(){
 }
 
 /* ================= Start ================= */
-$('playBtn').onclick=()=>{
+window.__startGame=()=>{
   audio();
   $('loading').style.display='flex';
   try{
@@ -605,14 +626,16 @@ $('playBtn').onclick=()=>{
   }
 };
 
+if(window.__playQueued){window.__playQueued=false;window.__startGame();}
+
 /* ================= Live auto-update (GitHub) ================= */
 const UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
-const LOCAL_VERSION='0.2';
+const LOCAL_VERSION='0.3';
 (async function checkUpdate(){
   try{
     const v=await (await fetch(UPDATE_BASE+'/version.json?t='+Date.now())).json();
     const remote=String(v.version);
-    if(remote!==LOCAL_VERSION && remote!==localStorage.getItem('gameVersion')){
+    if(parseFloat(remote)>parseFloat(LOCAL_VERSION) && remote!==localStorage.getItem('gameVersion')){
       const html=await (await fetch(UPDATE_BASE+'/index.html?t='+Date.now())).text();
       if(html.includes('MARS SURVIVAL')){
         localStorage.setItem('gameHtml',html);localStorage.setItem('gameVersion',remote);
