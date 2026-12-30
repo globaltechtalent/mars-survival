@@ -1,1 +1,1 @@
-{"version":"0.3","name":"Mars Survival","notes":"Fix: PLAY starts Chapter 1 (no Coming Soon), bulletproof play button"}
+{"version":4,"versionCode":4,"versionName":"0.4","name":"Mars Survival","notes":"v0.4: fixed live auto-update (integer version code, saved update loads on launch, recheck on resume)"}

@@ -70,7 +70,7 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
   <button class="bigbtn" id="playBtn">▶ PLAY — CHAPTER 1</button>
   <button class="ghostbtn" id="chaptersBtn">CHAPTERS</button>
   <button class="ghostbtn" id="settingsBtn">SETTINGS</button>
-  <div class="ver">Version <span id="verNum">0.3</span> · <span id="status">Checking for updates…</span></div>
+  <div class="ver">Version <span id="verNum">0.4</span> · <span id="status">Checking for updates…</span></div>
 </div>
 
 <div id="hud">
@@ -157,6 +157,73 @@ document.getElementById('settingsBtn').addEventListener('click',function(){
 document.querySelectorAll('[data-close]').forEach(function(b){
   b.addEventListener('click',function(){
     document.getElementById(b.dataset.close).style.display='none';});});
+</script>
+<script>
+/* ================= Live auto-update (GitHub) =================
+   Version is a plain increasing integer code (4,5,6...). Dotted names
+   like "0.4" are display only -- parseFloat("0.10")>parseFloat("0.9")
+   is false, which silently blocked updates. */
+(function(){
+  var UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
+  var LOCAL_CODE=4; /* bundled version code */
+  function codeOf(v){
+    if(v==null) return 0;
+    if(typeof v==='object'){
+      if(v.versionCode!=null) return parseInt(v.versionCode,10)||0;
+      return codeOf(v.version);
+    }
+    if(typeof v==='number') return v;
+    v=String(v).trim();
+    if(/^\d+$/.test(v)) return parseInt(v,10);
+    var m=v.match(/^(\d+)\.(\d+)$/); /* legacy "0.3" -> 3, "1.2" -> 102 */
+    if(m) return parseInt(m[1],10)*100+parseInt(m[2],10);
+    return 0;
+  }
+  function store(k,val){ try{ if(val===undefined) return localStorage.getItem(k); localStorage.setItem(k,val);}catch(e){return null;} }
+  function show(html,code){
+    try{ if(sessionStorage.getItem('appliedCode')===String(code)) return false;
+         sessionStorage.setItem('appliedCode',String(code)); }catch(e){}
+    document.open(); document.write(html); document.close(); return true;
+  }
+  var savedCode=codeOf(store('gameVersion'));
+  var savedHtml=store('gameHtml');
+  /* 1) A previously downloaded newer game must actually load on the
+        next launch (the old code saved it but never loaded it, and
+        then refused to re-download because the version matched). */
+  if(savedHtml && savedCode>LOCAL_CODE && savedHtml.indexOf('MARS SURVIVAL')>-1){
+    if(show(savedHtml,savedCode)) return;
+  }
+  var lastCheck=0, checking=false;
+  function setStatus(t){ var el=document.getElementById('status'); if(el) el.textContent=t; }
+  function checkUpdate(){
+    if(checking || Date.now()-lastCheck<30000) return;
+    checking=true; lastCheck=Date.now();
+    fetch(UPDATE_BASE+'/version.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(v){
+        var remote=codeOf(v);
+        if(remote<=Math.max(LOCAL_CODE,savedCode)){ setStatus('Up to date ✓'); checking=false; return; }
+        setStatus('Downloading update…');
+        return fetch(UPDATE_BASE+'/index.html?t='+Date.now(),{cache:'no-store'})
+          .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+          .then(function(html){
+            checking=false;
+            if(html.indexOf('MARS SURVIVAL')<0){ setStatus('Update failed — try again'); return; }
+            store('gameHtml',html); store('gameVersion',String(remote));
+            savedCode=remote;
+            if(window.__game && window.__game.playing){ setStatus('Update ready — restart the app'); return; }
+            show(html,remote);
+          });
+      })
+      .catch(function(){ checking=false; setStatus('Offline — local version'); });
+  }
+  checkUpdate();
+  /* 2) Reopening the app from Recents resumes the old page without
+        reloading it, so check again whenever it becomes visible. */
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); });
+  window.addEventListener('focus',checkUpdate);
+  window.__checkUpdate=checkUpdate;
+})();
 </script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -628,21 +695,4 @@ window.__startGame=()=>{
 
 if(window.__playQueued){window.__playQueued=false;window.__startGame();}
 
-/* ================= Live auto-update (GitHub) ================= */
-const UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
-const LOCAL_VERSION='0.3';
-(async function checkUpdate(){
-  try{
-    const v=await (await fetch(UPDATE_BASE+'/version.json?t='+Date.now())).json();
-    const remote=String(v.version);
-    if(parseFloat(remote)>parseFloat(LOCAL_VERSION) && remote!==localStorage.getItem('gameVersion')){
-      const html=await (await fetch(UPDATE_BASE+'/index.html?t='+Date.now())).text();
-      if(html.includes('MARS SURVIVAL')){
-        localStorage.setItem('gameHtml',html);localStorage.setItem('gameVersion',remote);
-        document.open();document.write(html);document.close();return;
-      }
-    }
-    $('status').textContent='Up to date ✓';
-  }catch(e){ $('status').textContent='Offline — local version'; }
-})();
 </script></body></html>
