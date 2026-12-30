@@ -1,1 +1,1 @@
-{"version": 8, "versionCode": 8, "versionName": "0.8", "name": "Mars Survival", "notes": "v0.8: astronaut realism fix - 50k triangles (was 12k), full textures+normal maps restored, ACES lighting, closer camera"}
+{"version": 9, "versionCode": 9, "versionName": "0.9", "name": "Mars Survival", "notes": "v0.9: ground embedded in update (cannot fail), finer real soil detail, models preload at menu + retry, no silent fallback"}
