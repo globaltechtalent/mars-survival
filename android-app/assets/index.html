@@ -70,7 +70,7 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
   <button class="bigbtn" id="playBtn">▶ PLAY — CHAPTER 1</button>
   <button class="ghostbtn" id="chaptersBtn">CHAPTERS</button>
   <button class="ghostbtn" id="settingsBtn">SETTINGS</button>
-  <div class="ver">Version <span id="verNum">0.5</span> · <span id="status">Checking for updates…</span></div>
+  <div class="ver">Version <span id="verNum">0.6</span> · <span id="status">Checking for updates…</span></div>
 </div>
 
 <div id="hud">
@@ -165,7 +165,7 @@ document.querySelectorAll('[data-close]').forEach(function(b){
    is false, which silently blocked updates. */
 (function(){
   var UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
-  var LOCAL_CODE=5; /* bundled version code */
+  var LOCAL_CODE=6; /* bundled version code */
   function codeOf(v){
     if(v==null) return 0;
     if(typeof v==='object'){
@@ -329,6 +329,51 @@ function cyl(rt,rb,h,c,x=0,y=0,z=0,seg=20){const o=new THREE.Mesh(new THREE.Cyli
 function sph(r,c,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),mat(c,.7,.1));
   o.position.set(x,y,z);o.castShadow=true;return o;}
 
+/* ===== Real Mars ground: surface baked from the approved 3D model
+   01_mars_earth_terrain.glb (albedo + height + normal maps) ===== */
+const GROUND_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game/';
+const GROUND_TILE=14; /* metres per texture tile */
+let heightData=null, groundMaps=null;
+function loadGroundData(){
+  const timeout=new Promise(r=>setTimeout(()=>r(null),7000));
+  const load=new Promise(resolve=>{
+    let done=0; const out={};
+    const fin=()=>{ if(++done>=3) resolve(out.albedo?out:null); };
+    const tl=new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
+    tl.load(GROUND_BASE+'mars-ground-albedo.jpg',t=>{out.albedo=t;fin();},undefined,fin);
+    tl.load(GROUND_BASE+'mars-ground-normal.jpg',t=>{out.normal=t;fin();},undefined,fin);
+    const img=new Image(); img.crossOrigin='anonymous';
+    img.onload=()=>{ try{
+      const c=document.createElement('canvas'); c.width=c.height=256;
+      const ctx=c.getContext('2d'); ctx.drawImage(img,0,0,256,256);
+      out.height=ctx.getImageData(0,0,256,256).data;
+    }catch(e){} fin(); };
+    img.onerror=fin; img.src=GROUND_BASE+'mars-ground-height.png';
+  });
+  return Promise.race([load,timeout]).then(out=>{
+    if(out){ groundMaps=out; heightData=out.height||null; }
+    return !!out;
+  });
+}
+function mirror01(v){ v=Math.abs(v%2); return v>1?2-v:v; }
+function sampleHeight(tx,tz){
+  if(!heightData) return 0.45;
+  const x=mirror01(tx)*255, y=mirror01(tz)*255;
+  const x0=Math.floor(x), y0=Math.floor(y), x1=Math.min(255,x0+1), y1=Math.min(255,y0+1);
+  const fx=x-x0, fy=y-y0, d=heightData;
+  const v=(xx,yy)=>d[(yy*256+xx)*4]/255;
+  return (v(x0,y0)*(1-fx)+v(x1,y0)*fx)*(1-fy)+(v(x0,y1)*(1-fx)+v(x1,y1)*fx)*fy;
+}
+function groundHeight(x,z){
+  let h=(sampleHeight(x/GROUND_TILE,z/GROUND_TILE)-0.45)*1.05;
+  const r=Math.hypot(x,z), f=Math.min(1,Math.max(0,(r-32)/45));
+  h+=(Math.sin(x*.05)*Math.cos(z*.043)*1.5+Math.sin((x+z)*.021)*0.8)*f; /* far dunes */
+  const flat=(cx,cz,rad)=>Math.min(1,Math.max(0,(Math.hypot(x-cx,z-cz)-rad)/8));
+  h*=Math.min(flat(0,-26,10),flat(0,6,7)); /* flat at rocket + landing point */
+  return h;
+}
+window.__groundHeight=groundHeight;
+
 function buildWorld(){
   scene=new THREE.Scene();
   scene.background=new THREE.Color(0xd98a5a);
@@ -340,23 +385,40 @@ function buildWorld(){
   sun.shadow.camera.left=-60;sun.shadow.camera.right=60;sun.shadow.camera.top=60;sun.shadow.camera.bottom=-60;
   scene.add(sun, new THREE.HemisphereLight(0xffd9b0,0x7a3418,0.95));
 
-  // Mars ground with gentle dunes
-  const gGeo=new THREE.PlaneGeometry(320,320,72,72);
-  const pos=gGeo.attributes.position;
-  for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),y=pos.getY(i),d=Math.hypot(x,y);
-    pos.setZ(i, d<14?0:Math.sin(x*.06)*Math.cos(y*.05)*1.6+Math.random()*.25);
+  // REAL Mars ground from the approved 3D terrain model (baked maps)
+  const gSeg=S.quality==='high'?192:96;
+  const gGeo=new THREE.PlaneGeometry(240,240,gSeg,gSeg);
+  gGeo.rotateX(-Math.PI/2);
+  { const pos=gGeo.attributes.position, uv=gGeo.attributes.uv;
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i), z=pos.getZ(i);
+      pos.setY(i,groundHeight(x,z));
+      uv.setXY(i,x/GROUND_TILE,1-z/GROUND_TILE);
+    }
+    gGeo.computeVertexNormals();
   }
-  gGeo.computeVertexNormals();
-  const ground=new THREE.Mesh(gGeo,mat(0xb0512c,1,0));
-  ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+  let gMat;
+  if(groundMaps&&groundMaps.albedo){
+    for(const t of [groundMaps.albedo,groundMaps.normal]) if(t){
+      t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;
+      t.anisotropy=renderer?renderer.capabilities.getMaxAnisotropy():4;
+    }
+    groundMaps.albedo.colorSpace=THREE.SRGBColorSpace;
+    gMat=new THREE.MeshStandardMaterial({map:groundMaps.albedo,
+      normalMap:groundMaps.normal||null,normalScale:new THREE.Vector2(.75,.75),
+      roughness:1,metalness:0});
+  }else gMat=mat(0xa34a24,1,0); /* offline fallback */
+  const ground=new THREE.Mesh(gGeo,gMat);
+  ground.receiveShadow=true; scene.add(ground);
+  const far=new THREE.Mesh(new THREE.CircleGeometry(420,40),mat(0x9a4a28,1,0));
+  far.rotation.x=-Math.PI/2; far.position.y=-0.4; scene.add(far);
 
   // scattered rocks + mountains ring
   for(let i=0;i<130;i++){
     const a=Math.random()*Math.PI*2, r=12+Math.random()*105;
     const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.3+Math.random()*1.5,0),
       mat([0x8d3b1e,0xa34a24,0x74301a][i%3],1,0));
-    rock.position.set(Math.cos(a)*r,.25,Math.sin(a)*r);
+    rock.position.set(Math.cos(a)*r,groundHeight(Math.cos(a)*r,Math.sin(a)*r)+.18,Math.sin(a)*r);
     rock.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
     rock.castShadow=true; scene.add(rock);
   }
@@ -423,8 +485,8 @@ function spawnItems(){
     else if(type==='tank'){mesh=cyl(.26,.26,1.0,color,x,.5,z,16);}
     else{mesh=new THREE.Mesh(new THREE.DodecahedronGeometry(.48,0),mat(color,1,.25));
       mesh.position.set(x,.4,z);}
-    mesh.castShadow=true; scene.add(mesh);
-    items.push({type,name,mesh,taken:false});
+    mesh.position.y+=groundHeight(x,z); mesh.castShadow=true; scene.add(mesh);
+    items.push({type,name,mesh,taken:false,baseY:mesh.position.y});
   }
 }
 function buildAlienBases(){
@@ -445,7 +507,7 @@ function buildAlienBases(){
       spike.position.set(Math.cos(a)*7.4,1.4,Math.sin(a)*7.4);
       spike.rotation.z=Math.cos(a)*.35; spike.rotation.x=-Math.sin(a)*.35; g.add(spike);}
     const light=new THREE.PointLight(0x8e5bff,10,26); light.position.y=6; g.add(light);
-    g.position.set(d.x,0,d.z); scene.add(g);
+    g.position.set(d.x,groundHeight(d.x,d.z)-.25,d.z); scene.add(g);
     return {...d,index:i,g,orb,spawned:false};
   });
 }
@@ -483,7 +545,7 @@ function spawnAlien(x,z,base){
     claw.position.y=-len-.15;claw.rotation.x=Math.PI;p.add(claw);g.add(p);return p;}
   const aL=limb(-.78,1.55,1.25,.15),aR=limb(.78,1.55,1.25,.15);
   const lL=limb(-.34,.62,.62,.17),lR=limb(.34,.62,.62,.17);
-  g.position.set(x,0,z); scene.add(g);
+  g.position.set(x,groundHeight(x,z),z); scene.add(g);
   aliens.push({g,hp:60,aL,aR,lL,lR,attackCd:0,phase:Math.random()*6,base:base||null,home:{x,z}});
 }
 
@@ -641,7 +703,7 @@ function animate(){
   const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
   if(window.__rocket)window.__rocket.userData.fire.intensity=11+Math.sin(t*13)*4+Math.random()*3;
   for(const it of items)if(!it.taken&&it.type==='crystal'){
-    it.mesh.rotation.y+=dt*1.6; it.mesh.position.y=.75+Math.sin(t*2+it.mesh.position.x)*.12;}
+    it.mesh.rotation.y+=dt*1.6; it.mesh.position.y=(it.baseY??.75)+Math.sin(t*2+it.mesh.position.x)*.12;}
   lasers=lasers.filter(l=>{l.life-=dt;if(l.life<=0){scene.remove(l.line);return false;}return true;});
   if(S.playing&&!S.paused){
     fireCooldown=Math.max(0,fireCooldown-dt);
@@ -671,10 +733,11 @@ function animate(){
       player.rotation.y=heading;
     }
     // jump / gravity (Mars gravity feel)
+    const gy=groundHeight(player.position.x,player.position.z);
     if(!grounded){
       player.position.y+=vy*dt; vy-=13.5*dt;
-      if(player.position.y<=0){player.position.y=0;vy=0;grounded=true;sfx.land();}
-    }
+      if(player.position.y<=gy){player.position.y=gy;vy=0;grounded=true;sfx.land();}
+    }else player.position.y=gy;
     // oxygen drains slowly; near rocket = safe refill zone
     const dRocket=player.position.distanceTo(rocketPos);
     if(dRocket<7){S.oxygen=Math.min(100,S.oxygen+dt*7);}
@@ -708,6 +771,7 @@ function animate(){
         a.lL.rotation.x=sw;a.lR.rotation.x=-sw;a.aL.rotation.x=-sw;a.aR.rotation.x=sw;
         if(Math.random()<dt*.12)sfx.alien();
       }
+      a.g.position.y=groundHeight(a.g.position.x,a.g.position.z);
       a.attackCd-=dt;
       if(guarding&&d<=1.9&&a.attackCd<=0){
         a.attackCd=1.1; a.aR.rotation.x=-2.2;
@@ -753,7 +817,7 @@ function drawMinimap(){
 }
 
 /* ================= Start ================= */
-window.__startGame=()=>{
+window.__startGame=async()=>{
   audio();
   $('loading').style.display='flex';
   try{
@@ -763,7 +827,7 @@ window.__startGame=()=>{
       renderer.setPixelRatio(Math.min(devicePixelRatio,S.quality==='high'?2:1.25));
       renderer.shadowMap.enabled=S.quality==='high';
       $('scene').appendChild(renderer.domElement);
-      clock=new THREE.Clock(); buildWorld(); animate();
+      clock=new THREE.Clock(); await loadGroundData(); buildWorld(); animate();
       addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;
         camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
     }
