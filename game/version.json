@@ -1,1 +1,1 @@
-{"version":7,"versionCode":7,"versionName":"0.7","name":"Mars Survival","notes":"v0.7: approved rocket/astronaut/alien 3D models, lightened+compressed for mobile (26MB -> 1.3MB)"}
+{"version": 8, "versionCode": 8, "versionName": "0.8", "name": "Mars Survival", "notes": "v0.8: astronaut realism fix - 50k triangles (was 12k), full textures+normal maps restored, ACES lighting, closer camera"}

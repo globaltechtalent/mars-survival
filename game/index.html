@@ -70,7 +70,7 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
   <button class="bigbtn" id="playBtn">▶ PLAY — CHAPTER 1</button>
   <button class="ghostbtn" id="chaptersBtn">CHAPTERS</button>
   <button class="ghostbtn" id="settingsBtn">SETTINGS</button>
-  <div class="ver">Version <span id="verNum">0.7</span> · <span id="status">Checking for updates…</span></div>
+  <div class="ver">Version <span id="verNum">0.8</span> · <span id="status">Checking for updates…</span></div>
 </div>
 
 <div id="hud">
@@ -165,7 +165,7 @@ document.querySelectorAll('[data-close]').forEach(function(b){
    is false, which silently blocked updates. */
 (function(){
   var UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
-  var LOCAL_CODE=7; /* bundled version code */
+  var LOCAL_CODE=8; /* bundled version code */
   function codeOf(v){
     if(v==null) return 0;
     if(typeof v==='object'){
@@ -386,7 +386,7 @@ function loadModels(){
   draco.setDecoderPath('https://unpkg.com/three@0.160.0/examples/jsm/libs/draco/gltf/');
   const loader=new GLTFLoader(); loader.setDRACOLoader(draco);
   const one=name=>new Promise(res=>{
-    loader.load(MODEL_BASE+name+'.glb',g=>{
+    loader.load(MODEL_BASE+name+'.glb?v=8',g=>{
       g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
       modelTemplates[name]=g.scene; res(true);
     },undefined,()=>res(false));
@@ -402,11 +402,11 @@ function buildWorld(){
   scene.background=new THREE.Color(0xd98a5a);
   scene.fog=new THREE.Fog(0xd98a5a,55,150);
   camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,400);
-  const sun=new THREE.DirectionalLight(0xffe3c0,2.6);
+  const sun=new THREE.DirectionalLight(0xfff2e0,2.3);
   sun.position.set(40,60,25); sun.castShadow=S.quality==='high';
   sun.shadow.mapSize.set(2048,2048);
   sun.shadow.camera.left=-60;sun.shadow.camera.right=60;sun.shadow.camera.top=60;sun.shadow.camera.bottom=-60;
-  scene.add(sun, new THREE.HemisphereLight(0xffd9b0,0x7a3418,0.95));
+  scene.add(sun, new THREE.HemisphereLight(0xffe8d0,0x6b3418,0.6));
 
   // REAL Mars ground from the approved 3D terrain model (baked maps)
   const gSeg=S.quality==='high'?192:96;
@@ -849,7 +849,7 @@ function animate(){
       player.visible=false;
     }else{
       player.visible=true;
-      const dist=S.camera==='shoulder'?4.2:8.5, h=S.camera==='shoulder'?2.2:3.6;
+      const dist=S.camera==='shoulder'?3.4:6.0, h=S.camera==='shoulder'?2.0:2.9;
       const side=S.camera==='shoulder'?1.1:0;
       const cx=p.x+Math.sin(heading)*dist+Math.cos(heading)*side;
       const cz=p.z+Math.cos(heading)*dist-Math.sin(heading)*side;
@@ -879,9 +879,9 @@ window.__startGame=async()=>{
   $('loading').style.display='flex';
   try{
     if(!renderer){
-      renderer=new THREE.WebGLRenderer({antialias:S.quality==='high'});
+      renderer=new THREE.WebGLRenderer({antialias:true});renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.setSize(innerWidth,innerHeight);
-      renderer.setPixelRatio(Math.min(devicePixelRatio,S.quality==='high'?2:1.25));
+      renderer.setPixelRatio(Math.min(devicePixelRatio,S.quality==='high'?2:1.6));
       renderer.shadowMap.enabled=S.quality==='high';
       $('scene').appendChild(renderer.domElement);
       clock=new THREE.Clock(); await Promise.all([loadGroundData(),loadModels()]); buildWorld(); animate();
