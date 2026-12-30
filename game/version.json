@@ -1,1 +1,1 @@
-{"version":4,"versionCode":4,"versionName":"0.4","name":"Mars Survival","notes":"v0.4: fixed live auto-update (integer version code, saved update loads on launch, recheck on resume)"}
+{"version":5,"versionCode":5,"versionName":"0.5","name":"Mars Survival","notes":"v0.5: aliens only at alien bases, fixed number per base, killed aliens never respawn"}

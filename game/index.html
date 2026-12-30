@@ -70,7 +70,7 @@ h1{font-size:min(46px,10vw);letter-spacing:3px;margin:0;text-shadow:0 3px 14px #
   <button class="bigbtn" id="playBtn">▶ PLAY — CHAPTER 1</button>
   <button class="ghostbtn" id="chaptersBtn">CHAPTERS</button>
   <button class="ghostbtn" id="settingsBtn">SETTINGS</button>
-  <div class="ver">Version <span id="verNum">0.4</span> · <span id="status">Checking for updates…</span></div>
+  <div class="ver">Version <span id="verNum">0.5</span> · <span id="status">Checking for updates…</span></div>
 </div>
 
 <div id="hud">
@@ -165,7 +165,7 @@ document.querySelectorAll('[data-close]').forEach(function(b){
    is false, which silently blocked updates. */
 (function(){
   var UPDATE_BASE='https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/game';
-  var LOCAL_CODE=4; /* bundled version code */
+  var LOCAL_CODE=5; /* bundled version code */
   function codeOf(v){
     if(v==null) return 0;
     if(typeof v==='object'){
@@ -242,7 +242,7 @@ const OBJECTIVES=[
  '🎯 Objective: Reach the crashed rocket',
  '🎯 Objective: Pick up 3 iron rocks',
  '🎯 Objective: Craft a Laser Gun (CRAFT button)',
- '🎯 Objective: Defeat the alien!',
+ '🎯 Objective: Go to an alien base (purple on map) and clear it!',
  '🎯 Objective: Collect 2 blue crystals',
  '🎯 Objective: Chapter 1 demo complete — free roam!'
 ];
@@ -294,7 +294,29 @@ const sfx={
 };
 
 /* ================= Three.js scene ================= */
-let renderer,scene,camera,clock,player,playerParts={},aliens=[],items=[],lasers=[];
+let renderer,scene,camera,clock,player,playerParts={},aliens=[],items=[],lasers=[],alienBases=[];
+/* Alien bases: aliens exist ONLY at their base. Each base has a FIXED
+   number; they appear only when the player reaches that base, and a
+   killed alien NEVER respawns there (progress saved on the phone). */
+const ALIEN_BASE_DEFS=[
+ {name:'Alien Base 1',x:36,z:-52,count:3},
+ {name:'Alien Base 2',x:-50,z:-40,count:4},
+ {name:'Alien Base 3',x:60,z:16,count:5},
+ {name:'Alien Base 4',x:-60,z:30,count:6},
+ {name:'Alien Base 5',x:6,z:-80,count:8}
+];
+const BASE_TRIGGER=24; /* player must come this close for aliens to appear */
+const BASE_LEASH=32;   /* aliens guard their base, never chase across Mars */
+function loadBaseProgress(){
+  try{const raw=JSON.parse(localStorage.getItem('alienBasesV1')||'[]');
+    return ALIEN_BASE_DEFS.map((d,i)=>{const r=raw[i]||{};
+      const remaining=(typeof r.remaining==='number')?Math.max(0,Math.min(d.count,r.remaining)):d.count;
+      return {activated:!!r.activated,remaining,cleared:remaining===0};});
+  }catch(e){return ALIEN_BASE_DEFS.map(d=>({activated:false,remaining:d.count,cleared:false}));}
+}
+let baseProgress=loadBaseProgress();
+function saveBaseProgress(){try{localStorage.setItem('alienBasesV1',JSON.stringify(baseProgress));}catch(e){}}
+window.__alienBases=()=>({defs:ALIEN_BASE_DEFS,progress:baseProgress,alive:aliens.length});
 let rocketPos=new THREE.Vector3(0,0,-26), keys={}, joyVec={x:0,y:0};
 let vy=0, grounded=true, running=false, heading=0, stepTimer=0, fireCooldown=0;
 const WORLD=90; // playable radius
@@ -343,7 +365,7 @@ function buildWorld(){
     const mt=new THREE.Mesh(new THREE.ConeGeometry(15+Math.random()*12,h,7),mat(0x8a3d20,1,0));
     mt.position.set(Math.cos(a)*135,h/2-2,Math.sin(a)*135); scene.add(mt);
   }
-  buildRocket(); buildPlayer(); spawnItems(); spawnAlien(18,-38); spawnAlien(-24,-14);
+  buildRocket(); buildPlayer(); spawnItems(); buildAlienBases(); /* NO aliens at start */
 }
 function buildRocket(){
   // ONE rocket for every stage — crashed, tilted, small fire glow inside
@@ -405,7 +427,48 @@ function spawnItems(){
     items.push({type,name,mesh,taken:false});
   }
 }
-function spawnAlien(x,z){
+function buildAlienBases(){
+  alienBases=ALIEN_BASE_DEFS.map((d,i)=>{
+    const g=new THREE.Group();
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(6,24,14,0,Math.PI*2,0,Math.PI/2),
+      mat(0x2a1745,.55,.25));
+    dome.castShadow=true; g.add(dome);
+    const tower=cyl(.7,1.1,9,0x3b2160,0,7.5,0,14); g.add(tower);
+    const glowM=new THREE.MeshStandardMaterial({color:0xb388ff,emissive:0x7c4dff,emissiveIntensity:2.2});
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(.85,16,12),glowM);
+    orb.position.y=12.4; g.add(orb);
+    const door=box(2.4,3.4,.5,0x12081f,0,1.7,5.85); g.add(door);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(8.5,.22,8,40),glowM);
+    ring.rotation.x=Math.PI/2; ring.position.y=.25; g.add(ring);
+    for(let k=0;k<6;k++){const a=k/6*Math.PI*2;
+      const spike=new THREE.Mesh(new THREE.ConeGeometry(.55,3.4,7),mat(0x45235f,.6,.2));
+      spike.position.set(Math.cos(a)*7.4,1.4,Math.sin(a)*7.4);
+      spike.rotation.z=Math.cos(a)*.35; spike.rotation.x=-Math.sin(a)*.35; g.add(spike);}
+    const light=new THREE.PointLight(0x8e5bff,10,26); light.position.y=6; g.add(light);
+    g.position.set(d.x,0,d.z); scene.add(g);
+    return {...d,index:i,g,orb,spawned:false};
+  });
+}
+function activateBase(base){
+  const prog=baseProgress[base.index];
+  if(base.spawned||prog.cleared||prog.remaining<=0)return;
+  base.spawned=true; prog.activated=true; saveBaseProgress();
+  /* exactly the remaining fixed number -- killed ones never come back */
+  for(let k=0;k<prog.remaining;k++){
+    const a=k/Math.max(1,prog.remaining)*Math.PI*2+base.index;
+    spawnAlien(base.x+Math.cos(a)*7,base.z+Math.sin(a)*7,base);
+  }
+  toast('👽 '+base.name+': '+prog.remaining+' aliens guard this base!');
+  sfx.alien();
+}
+function checkAlienBases(){
+  for(const base of alienBases){
+    if(base.spawned||baseProgress[base.index].cleared)continue;
+    const d=Math.hypot(player.position.x-base.x,player.position.z-base.z);
+    if(d<=BASE_TRIGGER)activateBase(base);
+  }
+}
+function spawnAlien(x,z,base){
   const g=new THREE.Group();
   const body=sph(.72,0x311b4d,0,1.05,0); body.scale.set(1,1.25,.9); g.add(body);
   const head=sph(.46,0x45235f,0,2.05,0); head.scale.set(.9,1.15,1.1); g.add(head);
@@ -421,7 +484,7 @@ function spawnAlien(x,z){
   const aL=limb(-.78,1.55,1.25,.15),aR=limb(.78,1.55,1.25,.15);
   const lL=limb(-.34,.62,.62,.17),lR=limb(.34,.62,.62,.17);
   g.position.set(x,0,z); scene.add(g);
-  aliens.push({g,hp:60,aL,aR,lL,lR,attackCd:0,phase:Math.random()*6});
+  aliens.push({g,hp:60,aL,aR,lL,lR,attackCd:0,phase:Math.random()*6,base:base||null,home:{x,z}});
 }
 
 /* ================= UI helpers ================= */
@@ -485,9 +548,16 @@ function doFire(){
     target.g.position.add(end.clone().sub(from).setY(0).normalize().multiplyScalar(.35));
     if(target.hp<=0){
       scene.remove(target.g); aliens=aliens.filter(a=>a!==target);
-      S.aliensKilled++; toast('💀 Alien defeated!'); sfx.alien();
-      if(S.aliensKilled>=1)setObjective(4);
-      setTimeout(()=>{if(S.playing)spawnAlien(player.position.x+26,player.position.z-30);},9000);
+      S.aliensKilled++; sfx.alien();
+      if(target.base){
+        const prog=baseProgress[target.base.index];
+        prog.remaining=Math.max(0,prog.remaining-1);
+        prog.cleared=prog.remaining===0; saveBaseProgress();
+        if(prog.cleared){toast('✅ '+target.base.name+' cleared — no aliens will return here!');
+          target.base.orb.material=new THREE.MeshStandardMaterial({color:0x69f0ae,emissive:0x00c853,emissiveIntensity:1.6});
+          setObjective(4);}
+        else toast('💀 Alien defeated! '+prog.remaining+' left at '+target.base.name);
+      }else toast('💀 Alien defeated!');
     }
   }
 }
@@ -616,11 +686,22 @@ function animate(){
     for(const it of items){if(it.taken)continue;
       const d=player.position.distanceTo(it.mesh.position);
       if(d<nd){nd=d;S.nearItem=it;}}
-    // aliens chase + attack
+    checkAlienBases(); /* aliens appear only when player reaches a base */
+    // aliens chase + attack (only near their own base)
     for(const a of aliens){
       const to=player.position.clone().sub(a.g.position);to.y=0;
       const d=to.length();
-      if(d<34&&d>1.7){
+      const baseDist=a.base?Math.hypot(player.position.x-a.base.x,player.position.z-a.base.z):0;
+      const guarding=!a.base||baseDist<=BASE_LEASH;
+      if(!guarding){
+        /* player left the base area: alien returns home, never follows across Mars */
+        const home=new THREE.Vector3(a.home.x-a.g.position.x,0,a.home.z-a.g.position.z);
+        if(home.length()>1.2){home.normalize();a.g.position.add(home.multiplyScalar(dt*2.2));
+          a.g.rotation.y=Math.atan2(-home.x,-home.z);
+          const sw=Math.sin(t*8+a.phase)*.55;
+          a.lL.rotation.x=sw;a.lR.rotation.x=-sw;a.aL.rotation.x=-sw;a.aR.rotation.x=sw;}
+      }
+      else if(d<34&&d>1.7){
         to.normalize(); a.g.position.add(to.multiplyScalar(dt*2.5));
         a.g.rotation.y=Math.atan2(-to.x,-to.z);
         const sw=Math.sin(t*8+a.phase)*.55;
@@ -628,7 +709,7 @@ function animate(){
         if(Math.random()<dt*.12)sfx.alien();
       }
       a.attackCd-=dt;
-      if(d<=1.9&&a.attackCd<=0){
+      if(guarding&&d<=1.9&&a.attackCd<=0){
         a.attackCd=1.1; a.aR.rotation.x=-2.2;
         const dmg=S.crafted.armor?4:8; S.health-=dmg; sfx.hit();
         toast('👽 Alien hit you! -'+dmg+' health');
@@ -663,6 +744,8 @@ function drawMinimap(){
   c.fillStyle='#ffb74d';c.beginPath();c.arc(px(rocketPos.x),pz(rocketPos.z),4,0,7);c.fill();
   c.fillStyle='#4fc3f7';
   for(const it of items)if(!it.taken){c.beginPath();c.arc(px(it.mesh.position.x),pz(it.mesh.position.z),2,0,7);c.fill();}
+  for(const b of alienBases){c.fillStyle=baseProgress[b.index].cleared?'#69f0ae':'#b388ff';
+    c.fillRect(px(b.x)-3.5,pz(b.z)-3.5,7,7);}
   c.fillStyle='#ff1744';
   for(const a of aliens){c.beginPath();c.arc(px(a.g.position.x),pz(a.g.position.z),3,0,7);c.fill();}
   c.fillStyle='#fff';c.beginPath();c.arc(px(player.position.x),pz(player.position.z),3.5,0,7);c.fill();
@@ -687,7 +770,7 @@ window.__startGame=()=>{
     $('menu').style.display='none'; $('hud').style.display='block';
     $('loading').style.display='none';
     S.playing=true; S.paused=false; refreshHUD();
-    toast('🚀 Chapter 1: Reach the crashed rocket');
+    toast('🚀 Chapter 1: Reach the crashed rocket'); /* no aliens until a base is reached */
   }catch(err){
     $('loadMsg').textContent='Could not start 3D: '+err.message+' (internet needed first time)';
   }
