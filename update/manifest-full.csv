@@ -1,0 +1,198 @@
+number_sort,checklist_id,element_name,category,zip_file,source_path,size_bytes,size_mb,triangles
+1,1,خلاباز,کردار اور ایلینز,001-خلاباز.glb,workspace/mars-3d-elements/claude-remake4-20261230/Mars_3D_Assets_Set2/01_astronaut/astronaut.glb,6556268,6.556,111592
+2,2,روبوٹ مددگار,کردار اور ایلینز,002-روبوٹ مددگار.glb,workspace/mars-3d-elements/claude-set2-20261231/models/helper_robot.glb,11375684,11.376,233907
+3,3,چھوٹا ایلین کیڑا,کردار اور ایلینز,003-چھوٹا ایلین کیڑا.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/04_small_alien_bug-vivid.glb,9024308,9.024,71628
+4,4,تیز شکاری ایلین,کردار اور ایلینز,004-تیز شکاری ایلین.glb,workspace/mars-3d-elements/claude-remake4-20261230/Mars_3D_Assets_Set2/02_hunter_alien/hunter_alien.glb,4454408,4.454,71000
+5,5,اڑنے والا ایلین,کردار اور ایلینز,005-اڑنے والا ایلین.glb,workspace/mars-3d-elements/claude-remake4-20261230/Mars_3D_Assets_Set2/03_flying_alien/flying_alien.glb,6827512,6.828,124920
+6,6,بڑا ایلین باس,کردار اور ایلینز,006-بڑا ایلین باس.glb,workspace/mars-3d-elements/claude-xarok-boss-20261230/models/xarok.glb,16096076,16.096,105500
+7,7,لانچ پیڈ,زمین اور لانچ,007-لانچ پیڈ.glb,workspace/mars-3d-elements/claude-remake4-20261230/Mars_3D_Assets_Set2/04_launch_pad/launch_pad.glb,11616236,11.616,196398
+8,8,لانچ راکٹ,زمین اور لانچ,008-لانچ راکٹ.glb,workspace/mars-3d-elements/claude-rocket-full-20261230/Mars_Rocket_Full/mars_rocket_mobile.glb,14756880,14.757,386784
+9,9,ایندھن ٹاور,زمین اور لانچ,009-ایندھن ٹاور.glb,workspace/mars-3d-elements/claude-earth14-v2-20261229/mars_game_3d_assets/models_glb/01_launch_tower.glb,6109656,6.11,43544
+10,10,کنٹرول عمارت,زمین اور لانچ,010-کنٹرول عمارت.glb,workspace/mars-3d-elements/claude-control-soldier-20261230/10-control-building.glb,54908536,54.909,404026
+11,11,سبز زمین اور گھاس,زمین اور لانچ,011-سبز زمین اور گھاس.glb,workspace/mars-3d-elements/claude-set2-20261231/models/green_earth.glb,18826088,18.826,241348
+12,12,درخت — قسم 1,زمین اور لانچ,012-درخت — قسم 1.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/09_oak_tree.glb,1441872,1.442,23800
+13,13,درخت — قسم 2,زمین اور لانچ,013-درخت — قسم 2.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/07_pine_tree.glb,1975912,1.976,30096
+14,14,جھاڑی,زمین اور لانچ,014-جھاڑی.glb,workspace/mars-3d-elements/claude-bush-glass-20261230/models/01_lush_bush.glb,6195872,6.196,146592
+15,15,زمینی چٹان,زمین اور لانچ,015-زمینی چٹان.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/02_rock.glb,2621360,2.621,62208
+16,16,سڑک,زمین اور لانچ,016-سڑک.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/04_road_segment.glb,771280,0.771,1376
+17,17,ریکوری گاڑی,زمین اور لانچ,017-ریکوری گاڑی.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/11_recovery_truck.glb,4389948,4.39,62416
+20,20,کنٹرول کنسول,خلائی سفر,020-کنٹرول کنسول.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/12_control_console.glb,3283176,3.283,38568
+21,21,سیٹلائٹ,خلائی سفر,021-سیٹلائٹ.glb,workspace/mars-3d-elements/earth14-claude/mars_game_3d_assets/models_glb/13_satellite.glb,1841512,1.842,15168
+22,22,اسٹرائڈ,خلائی سفر,022-اسٹرائڈ.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/10_meteor_rock.glb,2587508,2.588,65848
+23,23,مریخ کی زمین,مریخ کا ماحول,023-مریخ کی زمین.glb,workspace/mars-3d-elements/claude-mars-natural10-20261229/01_mars_earth_terrain.glb,5138016,5.138,163443
+24,24,پہاڑ — قسم 1,مریخ کا ماحول,024-پہاڑ — قسم 1.glb,workspace/mars-3d-elements/claude-mars-natural10-20261229/02_mars_mountain_type_1.glb,6354732,6.355,202880
+25,25,پہاڑ — قسم 2,مریخ کا ماحول,025-پہاڑ — قسم 2.glb,workspace/mars-3d-elements/claude-set1-20261230/models/1_mountain_type2.glb,42333280,42.333,310639
+26,26,گڑھا (کریٹر),مریخ کا ماحول,026-گڑھا (کریٹر).glb,workspace/mars-3d-elements/claude-terrain4-20261230/02_crater/02_crater.glb,8230524,8.231,51899
+27,27,غار,مریخ کا ماحول,027-غار.glb,workspace/mars-3d-elements/claude-terrain4-20261230/03_mars_cave/03_mars_cave.glb,8111272,8.111,49140
+28,28,چھوٹی چٹان,مریخ کا ماحول,028-چھوٹی چٹان.glb,workspace/mars-3d-elements/claude-terrain4-20261230/04_small_rock/04_small_rock.glb,2482060,2.482,9000
+29,29,بڑی چٹان,مریخ کا ماحول,029-بڑی چٹان.glb,workspace/mars-3d-elements/claude-nature4-20261230/Mars_Nature/29_large_rock/29_large_rock.glb,3615588,3.616,30126
+30,30,کرسٹل کا جھرمٹ,مریخ کا ماحول,030-کرسٹل کا جھرمٹ.glb,workspace/mars-3d-elements/claude-nature4-20261230/Mars_Nature/30_crystal_cluster/30_crystal_cluster.glb,6461576,6.462,50149
+31,31,برف کا ذخیرہ,مریخ کا ماحول,031-برف کا ذخیرہ.glb,workspace/mars-3d-elements/claude-nature4-20261230/Mars_Nature/31_ice_deposit/31_ice_deposit.glb,8054956,8.055,63852
+32,32,ایلین گھونسلہ,مریخ کا ماحول,032-ایلین گھونسلہ.glb,workspace/mars-3d-elements/claude-environment4-20261230/models/alien_nest.glb,10789552,10.79,102230
+33,33,تباہ شدہ پرانا جہاز,مریخ کا ماحول,033-تباہ شدہ پرانا جہاز.glb,workspace/mars-3d-elements/claude-environment4-20261230/models/crashed_ship.glb,8871792,8.872,91377
+34,34,قدیم ایلین ڈھانچہ,مریخ کا ماحول,034-قدیم ایلین ڈھانچہ.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/10_mars_ancient_ruin.glb,10501928,10.502,112288
+35,35,ریت کا ٹیلہ,مریخ کا ماحول,035-ریت کا ٹیلہ.glb,workspace/mars-3d-elements/claude-nature4-20261230/Mars_Nature/35_sand_dune/35_sand_dune.glb,3691116,3.691,42638
+37,37,لوہا,جمع کرنے والے وسائل,037-لوہا.glb,workspace/mars-3d-elements/elements/37-iron/37-iron-claude.glb,31061776,31.062,629292
+38,38,ٹائٹینیم,جمع کرنے والے وسائل,038-ٹائٹینیم.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/01_titanium_ore.glb,41483632,41.484,266412
+39,39,برف کا ٹکڑا,جمع کرنے والے وسائل,039-برف کا ٹکڑا.glb,workspace/mars-3d-elements/claude-crafting-20261229/07-ice-chunk.glb,13389376,13.389,102400
+40,40,بیٹری,جمع کرنے والے وسائل,040-بیٹری.glb,workspace/mars-3d-elements/claude-crafting-20261229/10-battery.glb,15397364,15.397,53368
+41,41,سرکٹ بورڈ,جمع کرنے والے وسائل,041-سرکٹ بورڈ.glb,workspace/mars-3d-elements/claude-crafting-20261229/14-circuit-board.glb,19317788,19.318,102852
+42,42,ایندھن کا کنستر,جمع کرنے والے وسائل,042-ایندھن کا کنستر.glb,workspace/mars-3d-elements/claude-environment4-20261230/models/fuel_canister.glb,2667852,2.668,30784
+43,43,خوراک کا پیک,جمع کرنے والے وسائل,043-خوراک کا پیک.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/20_food_pack.glb,25302484,25.302,220820
+44,44,پانی کی بوتل,جمع کرنے والے وسائل,044-پانی کی بوتل.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/21_water_bottle.glb,19496864,19.497,19288
+45,45,طبی کٹ,جمع کرنے والے وسائل,045-طبی کٹ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/22_medical_kit.glb,39917508,39.918,124912
+46,46,رہائش گاہ (ہیبی ٹیٹ),بیس اور تعمیر,046-رہائش گاہ (ہیبی ٹیٹ).glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/07_habitat_dome-vivid.glb,10671904,10.672,69869
+47,47,دروازہ,بیس اور تعمیر,047-دروازہ.glb,workspace/mars-3d-elements/claude-base5-20261229/Mars_Base_5_Models/habitat_door/habitat_door.glb,10819520,10.82,106898
+48,48,دیوار,بیس اور تعمیر,048-دیوار.glb,workspace/mars-3d-elements/claude-base5-20261229/Mars_Base_5_Models/habitat_wall/habitat_wall.glb,13423400,13.423,129910
+49,49,فرش,بیس اور تعمیر,049-فرش.glb,workspace/mars-3d-elements/claude-base5-20261229/Mars_Base_5_Models/habitat_floor/habitat_floor.glb,23758080,23.758,224008
+50,50,چھت / گنبد,بیس اور تعمیر,050-چھت - گنبد.glb,workspace/mars-3d-elements/claude-habitat5-20261229/05_habitat_roof/habitat_roof.glb,9920000,9.92,68840
+51,51,کھڑکی,بیس اور تعمیر,051-کھڑکی.glb,workspace/mars-3d-elements/claude-base5-20261229/Mars_Base_5_Models/habitat_window/habitat_window.glb,10949712,10.95,104887
+52,52,راستہ (واک وے),بیس اور تعمیر,052-راستہ (واک وے).glb,workspace/mars-3d-elements/claude-walkway5-20261229/models/52_walkway.glb,2724760,2.725,22312
+53,53,کریٹ,بیس اور تعمیر,053-کریٹ.glb,workspace/mars-3d-elements/claude-walkway5-20261229/models/53_crate.glb,3403620,3.404,29960
+54,54,بستر,بیس اور تعمیر,054-بستر.glb,workspace/mars-3d-elements/claude-walkway5-20261229/models/54_bed.glb,6503532,6.504,37684
+55,55,میز,بیس اور تعمیر,055-میز.glb,workspace/mars-3d-elements/claude-walkway5-20261229/models/55_table.glb,1705472,1.705,6748
+56,56,کرسی,بیس اور تعمیر,056-کرسی.glb,workspace/mars-3d-elements/claude-habitat5-20261229/01_chair/chair.glb,9187164,9.187,54408
+57,57,روشنی / لیمپ,بیس اور تعمیر,057-روشنی - لیمپ.glb,workspace/mars-3d-elements/lamp-test-20261229/57-habitat-lamp-v6.glb,5157888,5.158,110704
+58,58,شمسی پینل,مشینیں,058-شمسی پینل.glb,workspace/mars-3d-elements/claude-crafting-20261229/11-solar-cell.glb,10252236,10.252,12136
+59,59,آکسیجن جنریٹر,مشینیں,059-آکسیجن جنریٹر.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/10_oxygen_extractor-vivid.glb,7811128,7.811,56958
+60,60,آکسیجن ٹینک,مشینیں,060-آکسیجن ٹینک.glb,workspace/mars-3d-elements/claude-mars-kit-20261229/Mars_Kit_3D/models/02_oxygen_tank.glb,1504872,1.505,33916
+61,61,پانی نکالنے کی مشین,مشینیں,061-پانی نکالنے کی مشین.glb,workspace/mars-3d-elements/claude-assets5-20261229/Mars_Assets/61_water_extractor/61_water_extractor.glb,4200536,4.201,88014
+62,62,پانی کا ٹینک,مشینیں,062-پانی کا ٹینک.glb,workspace/mars-3d-elements/claude-mars-kit-20261229/Mars_Kit_3D/models/03_water_tank.glb,6334460,6.334,215044
+63,63,تھری ڈی پرنٹر,مشینیں,063-تھری ڈی پرنٹر.glb,workspace/mars-3d-elements/claude-assets5-20261229/Mars_Assets/63_3d_printer/63_3d_printer.glb,4470328,4.47,83404
+64,64,اینٹینا / مواصلاتی ٹاور,مشینیں,064-اینٹینا - مواصلاتی ٹاور.glb,workspace/mars-3d-elements/claude-crafting-20261229/13-antenna.glb,11971872,11.972,40456
+65,65,دفاعی ٹرٹ,مشینیں,065-دفاعی ٹرٹ.glb,workspace/mars-3d-elements/claude-assets5-20261229/Mars_Assets/65_defense_turret/65_defense_turret.glb,4444288,4.444,87690
+66,66,بجلی بینک,مشینیں,066-بجلی بینک.glb,workspace/mars-3d-elements/claude-equipment10-v2-20261230/models/05_power_unit.glb,9532104,9.532,236172
+67,67,گرین ہاؤس,مشینیں,067-گرین ہاؤس.glb,workspace/mars-3d-elements/claude-equipment10-v2-20261230/models/07_greenhouse.glb,9044028,9.044,187090
+68,68,روور,گاڑیاں، اوزار اور ہتھیار,068-روور.glb,workspace/mars-3d-elements/claude-helmet5-20261229/04_rover/04_rover.glb,5832080,5.832,136732
+70,70,ملٹی ٹول,گاڑیاں، اوزار اور ہتھیار,070-ملٹی ٹول.glb,workspace/mars-3d-elements/claude-helmet5-20261229/02_multi_tool/02_multi_tool.glb,1692108,1.692,35424
+71,71,ڈرل,گاڑیاں، اوزار اور ہتھیار,071-ڈرل.glb,workspace/mars-3d-elements/claude-gear3-20261229/mars_gear_3d/models_glb_HD/02_mining_drill.glb,14574928,14.575,293316
+72,72,توانائی والی بندوق,گاڑیاں، اوزار اور ہتھیار,072-توانائی والی بندوق.glb,workspace/mars-3d-elements/claude-items5-20261230/models/04_energy_gun.glb,3851084,3.851,46940
+73,73,رائفل,گاڑیاں، اوزار اور ہتھیار,073-رائفل.glb,workspace/mars-3d-elements/claude-items5-20261230/models/05_rifle.glb,3750996,3.751,53034
+74,74,جیٹ پیک,گاڑیاں، اوزار اور ہتھیار,074-جیٹ پیک.glb,workspace/mars-3d-elements/claude-gear3-20261229/mars_gear_3d/models_glb_HD/01_jetpack.glb,9358856,9.359,146156
+75,75,ڈرون,گاڑیاں، اوزار اور ہتھیار,075-ڈرون.glb,workspace/mars-3d-elements/claude-rocket5-20261229/models/01_drone.glb,1608860,1.609,31632
+76,76,سلیکان / ریت,کرافٹنگ — اضافی خام وسائل,076-سلیکان - ریت.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/02_silicon.glb,41014456,41.014,266412
+77,77,تانبا,کرافٹنگ — اضافی خام وسائل,077-تانبا.glb,workspace/mars-3d-elements/claude-items5-20261230/models/03_copper_ingot.glb,1158828,1.159,9000
+78,78,کاربن,کرافٹنگ — اضافی خام وسائل,078-کاربن.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/03_carbon.glb,40199032,40.199,266412
+79,79,ایلین نامیاتی مادہ,کرافٹنگ — اضافی خام وسائل,079-ایلین نامیاتی مادہ.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/05_alien_organic_matter-vivid.glb,9354540,9.355,72184
+80,80,دھاتی پلیٹ,کرافٹنگ — تیار شدہ مواد,080-دھاتی پلیٹ.glb,workspace/mars-3d-elements/claude-crafting-20261229/08-metal-plate.glb,15542176,15.542,59012
+81,81,دھاتی راڈ,کرافٹنگ — تیار شدہ مواد,081-دھاتی راڈ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/06_metal_rod.glb,7743004,7.743,2108
+82,82,تار,کرافٹنگ — تیار شدہ مواد,082-تار.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/07_wire.glb,35434792,35.435,212808
+83,83,شیشہ,کرافٹنگ — تیار شدہ مواد,083-شیشہ.glb,workspace/mars-3d-elements/claude-bush-glass-20261230/models/02_glass_panel.glb,7565076,7.565,164960
+84,84,پولیمر,کرافٹنگ — تیار شدہ مواد,084-پولیمر.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/04_polymer.glb,28231564,28.232,266412
+85,85,کرسٹل کور,کرافٹنگ — تیار شدہ مواد,085-کرسٹل کور.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/06_crystal_core-vivid.glb,6449108,6.449,42731
+86,86,بولٹ سیٹ,کرافٹنگ — چھوٹے پرزے,086-بولٹ سیٹ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/10_bolt_set.glb,13730760,13.731,64480
+87,87,قبضہ,کرافٹنگ — چھوٹے پرزے,087-قبضہ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/11_hinge.glb,14052068,14.052,9136
+88,88,سیدھا پائپ,کرافٹنگ — چھوٹے پرزے,088-سیدھا پائپ.glb,workspace/mars-3d-elements/claude-crafting-20261229/15-pipe.glb,14866448,14.866,79936
+89,89,مڑا ہوا پائپ,کرافٹنگ — چھوٹے پرزے,089-مڑا ہوا پائپ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/13_curved_pipe.glb,10932184,10.932,35328
+90,90,والو,کرافٹنگ — چھوٹے پرزے,090-والو.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/14_valve.glb,23779172,23.779,48982
+91,91,پمپ,کرافٹنگ — چھوٹے پرزے,091-پمپ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/15_pump.glb,34399976,34.4,46136
+92,92,موٹر,کرافٹنگ — چھوٹے پرزے,092-موٹر.glb,workspace/mars-3d-elements/claude-crafting-20261229/09-motor.glb,19057928,19.058,55836
+93,93,سینسر,کرافٹنگ — چھوٹے پرزے,093-سینسر.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/16_sensor.glb,27160720,27.161,14174
+94,94,چپ,کرافٹنگ — چھوٹے پرزے,094-چپ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/17_microchip.glb,33702408,33.702,49004
+95,95,کنیکٹر,کرافٹنگ — چھوٹے پرزے,095-کنیکٹر.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/18_connector.glb,26051444,26.051,56556
+96,96,گیئر,کرافٹنگ — چھوٹے پرزے,096-گیئر.glb,workspace/mars-3d-elements/claude-crafting-20261229/16-gear.glb,14902848,14.903,39010
+97,97,اسپرنگ,کرافٹنگ — چھوٹے پرزے,097-اسپرنگ.glb,workspace/mars-3d-elements/claude-22-crafting-20261229/items22/19_spring.glb,16142288,16.142,89600
+98,98,نوز کون,کرافٹنگ — راکٹ کے بڑے حصے,098-نوز کون.glb,workspace/mars-3d-elements/claude-rocket5b-20261229/models/01_nose_cone.glb,5908896,5.909,164584
+100,100,اوپری ڈھانچہ,کرافٹنگ — راکٹ کے بڑے حصے,100-اوپری ڈھانچہ.glb,workspace/mars-3d-elements/claude-rocket5b-20261229/models/02_upper_structure.glb,9902812,9.903,248378
+101,101,نچلا ڈھانچہ,کرافٹنگ — راکٹ کے بڑے حصے,101-نچلا ڈھانچہ.glb,workspace/mars-3d-elements/claude-rocket5b-20261229/models/04_lower_structure.glb,12097188,12.097,301827
+102,102,ایندھن ٹینک,کرافٹنگ — راکٹ کے بڑے حصے,102-ایندھن ٹینک.glb,workspace/mars-3d-elements/claude-equipment10-v2-20261230/models/02_fuel_tank.glb,6312348,6.312,143624
+103,103,آکسیڈائزر ٹینک,کرافٹنگ — راکٹ کے بڑے حصے,103-آکسیڈائزر ٹینک.glb,workspace/mars-3d-elements/claude-rocket5b-20261229/models/03_oxidizer_tank.glb,10049948,10.05,247634
+104,104,مرکزی انجن,کرافٹنگ — راکٹ کے بڑے حصے,104-مرکزی انجن.glb,workspace/mars-3d-elements/claude-equipment10-v2-20261230/models/03_engine_part.glb,11601476,11.601,274660
+105,105,سائیڈ تھرسٹر,کرافٹنگ — راکٹ کے بڑے حصے,105-سائیڈ تھرسٹر.glb,workspace/mars-3d-elements/claude-rocket5b-20261229/models/05_side_thruster.glb,10672032,10.672,255530
+106,106,فن,کرافٹنگ — راکٹ کے بڑے حصے,106-فن.glb,workspace/mars-3d-elements/claude-rocket-parts5-20261229/mars_rocket_parts/02_fin/fin.glb,4366928,4.367,89998
+107,107,لینڈنگ ٹانگ,کرافٹنگ — راکٹ کے بڑے حصے,107-لینڈنگ ٹانگ.glb,workspace/mars-3d-elements/claude-rocket5-20261229/models/04_landing_leg.glb,2115500,2.115,48244
+108,108,ہیٹ شیلڈ,کرافٹنگ — راکٹ کے بڑے حصے,108-ہیٹ شیلڈ.glb,workspace/mars-3d-elements/claude-rocket5-20261229/models/02_heat_shield.glb,2478280,2.478,67880
+109,109,ڈاکنگ رنگ,کرافٹنگ — راکٹ کے بڑے حصے,109-ڈاکنگ رنگ.glb,workspace/mars-3d-elements/claude-rocket-parts5-20261229/mars_rocket_parts/01_docking_ring/docking_ring_round.glb,6731836,6.732,119998
+110,110,راکٹ کی کھڑکی,کرافٹنگ — راکٹ کے بڑے حصے,110-راکٹ کی کھڑکی.glb,workspace/mars-3d-elements/claude-rocket-parts5-20261229/mars_rocket_parts/04_rocket_window/rocket_window.glb,5719692,5.72,99999
+111,111,ہیچ,کرافٹنگ — راکٹ کے بڑے حصے,111-ہیچ.glb,workspace/mars-3d-elements/claude-rocket-parts5-20261229/mars_rocket_parts/03_hatch/hatch.glb,6680820,6.681,110000
+112,112,پہیہ,کرافٹنگ — گاڑی اور اوزار کے حصے,112-پہیہ.glb,workspace/mars-3d-elements/claude-rocket-parts5-20261229/mars_rocket_parts/05_wheel/wheel_round.glb,6398184,6.398,119998
+113,113,سسپنشن,کرافٹنگ — گاڑی اور اوزار کے حصے,113-سسپنشن.glb,workspace/mars-3d-elements/claude-rover-parts5-20261229/glb/01_suspension.glb,4209500,4.21,51612
+114,114,چیسیس,کرافٹنگ — گاڑی اور اوزار کے حصے,114-چیسیس.glb,workspace/mars-3d-elements/claude-rover-parts5-20261229/glb/02_chassis.glb,4056540,4.057,62016
+115,115,سیٹ,کرافٹنگ — گاڑی اور اوزار کے حصے,115-سیٹ.glb,workspace/mars-3d-elements/claude-rover-parts5-20261229/glb/03_seat.glb,3789996,3.79,56288
+116,116,کنٹرول اسٹک,کرافٹنگ — گاڑی اور اوزار کے حصے,116-کنٹرول اسٹک.glb,workspace/mars-3d-elements/claude-rover-parts5-20261229/glb/04_control_stick.glb,1883116,1.883,21316
+117,117,لائٹ بار,کرافٹنگ — گاڑی اور اوزار کے حصے,117-لائٹ بار.glb,workspace/mars-3d-elements/claude-rover-parts5-20261229/glb/05_light_bar.glb,1442528,1.443,12664
+118,118,ڈرل بٹ,کرافٹنگ — گاڑی اور اوزار کے حصے,118-ڈرل بٹ.glb,workspace/mars-3d-elements/claude-crafting-20261229/17-drill-bit.glb,17700232,17.7,129384
+119,119,ہتھیار کی نالی,کرافٹنگ — گاڑی اور اوزار کے حصے,119-ہتھیار کی نالی.glb,workspace/mars-3d-elements/claude-crafting3-20261230/01_weapon_barrel/weapon_barrel.glb,5255020,5.255,38772
+120,120,توانائی میگزین,کرافٹنگ — گاڑی اور اوزار کے حصے,120-توانائی میگزین.glb,workspace/mars-3d-elements/claude-crafting3-20261230/02_energy_magazine/energy_magazine.glb,2707636,2.708,15510
+153,304,کنٹرول اسٹک اور تھروٹل,راکٹ کا اندرونی حصہ,153-کنٹرول اسٹک اور تھروٹل.glb,workspace/mars-3d-elements/rocket-interior-14/glb/07_control_stick_throttle.glb,4751192,4.751,44718
+155,306,سونے کا کیپسول,راکٹ کا اندرونی حصہ,155-سونے کا کیپسول.glb,workspace/mars-3d-elements/rocket-interior-14/glb/08_sleeping_capsule.glb,5616436,5.616,29578
+156,307,خوراک اور پانی کا ذخیرہ خانہ,راکٹ کا اندرونی حصہ,156-خوراک اور پانی کا ذخیرہ خانہ.glb,workspace/mars-3d-elements/rocket-interior-14/glb/09_food_water_storage.glb,4454288,4.454,55408
+157,308,ڈیش بورڈ اور بڑی اسکرینیں,راکٹ کا اندرونی حصہ,157-ڈیش بورڈ اور بڑی اسکرینیں.glb,workspace/mars-3d-elements/rocket-interior-14/glb/10_dashboard_screens.glb,7355140,7.355,105770
+158,309,سامان رکھنے کے خانے اور جال,راکٹ کا اندرونی حصہ,158-سامان رکھنے کے خانے اور جال.glb,workspace/mars-3d-elements/rocket-interior-14/glb/11_storage_lockers.glb,5899660,5.9,74920
+159,310,پائلٹ کی سیٹ اور حفاظتی بیلٹ,راکٹ کا اندرونی حصہ,159-پائلٹ کی سیٹ اور حفاظتی بیلٹ.glb,workspace/mars-3d-elements/rocket-interior-14/glb/12_pilot_seat_harness.glb,4436792,4.437,44352
+160,311,ایئر لاک اور اندرونی ہیچ,راکٹ کا اندرونی حصہ,160-ایئر لاک اور اندرونی ہیچ.glb,workspace/mars-3d-elements/rocket-interior-14/glb/13_airlock_inner_hatch.glb,4147888,4.148,39382
+161,312,بٹن، سوئچ اور وارننگ لائٹس کا پینل,راکٹ کا اندرونی حصہ,161-بٹن، سوئچ اور وارننگ لائٹس کا پینل.glb,workspace/mars-3d-elements/rocket-interior-14/glb/14_buttons_warning_panel.glb,3467284,3.467,29704
+162,313,خلائی سوٹ رکھنے کی الماری,راکٹ کا اندرونی حصہ,162-خلائی سوٹ رکھنے کی الماری.glb,workspace/mars-3d-elements/claude-rocket-interior5-20261230/models/01_spacesuit_locker.glb,9471216,9.471,240430
+163,314,راکٹ کی اندرونی کھڑکیاں,راکٹ کا اندرونی حصہ,163-راکٹ کی اندرونی کھڑکیاں.glb,workspace/mars-3d-elements/claude-rocket-parts5-20261229/mars_rocket_parts/04_rocket_window/rocket_window.glb,5719692,5.72,99999
+164,315,خلائی بیت الخلا اور صفائی خانہ,راکٹ کا اندرونی حصہ,164-خلائی بیت الخلا اور صفائی خانہ.glb,workspace/mars-3d-elements/claude-rocket-interior5-20261230/models/02_space_toilet.glb,7902780,7.903,211952
+165,316,نیویگیشن نقشہ اور راستہ دکھانے والی اسکرین,راکٹ کا اندرونی حصہ,165-نیویگیشن نقشہ اور راستہ دکھانے والی اسکرین.glb,workspace/mars-3d-elements/claude-rocket-interior5-20261230/models/03_navigation_console.glb,5049172,5.049,129514
+166,317,چھت کی لائٹس اور ایمرجنسی لائٹس,راکٹ کا اندرونی حصہ,166-چھت کی لائٹس اور ایمرجنسی لائٹس.glb,workspace/mars-3d-elements/claude-rocket-interior5-20261230/models/04_ceiling_emergency_light.glb,2887984,2.888,72058
+167,318,انجن اور ایندھن کی حالت دکھانے والا پینل,راکٹ کا اندرونی حصہ,167-انجن اور ایندھن کی حالت دکھانے والا پینل.glb,workspace/mars-3d-elements/claude-rocket-interior5-20261230/models/05_engine_fuel_panel.glb,6630456,6.63,173910
+168,319,آگ بجھانے کا آلہ,راکٹ کا اندرونی حصہ,168-آگ بجھانے کا آلہ.glb,workspace/mars-3d-elements/elements/fire-extinguisher/fire-extinguisher.glb,257896,0.258,7776
+169,320,ورزش کا سامان,راکٹ کا اندرونی حصہ,169-ورزش کا سامان.glb,workspace/mars-3d-elements/claude-final3-20261230/Mars_Rocket_Interior_3_Models/exercise_machine/exercise_machine.glb,5157140,5.157,72830
+170,321,مواصلاتی ریڈیو اور ہیڈ سیٹ,راکٹ کا اندرونی حصہ,170-مواصلاتی ریڈیو اور ہیڈ سیٹ.glb,workspace/mars-3d-elements/claude-final3-20261230/Mars_Rocket_Interior_3_Models/radio_headset/radio_headset.glb,3269156,3.269,36986
+171,322,طبی خانہ اور ایمرجنسی کٹ,راکٹ کا اندرونی حصہ,171-طبی خانہ اور ایمرجنسی کٹ.glb,workspace/mars-3d-elements/claude-mars-kit-20261229/Mars_Kit_3D/models/05_medical_station_green_cross.glb,5139332,5.139,127740
+172,323,سیڑھی اور پکڑنے کے ہینڈل,راکٹ کا اندرونی حصہ,172-سیڑھی اور پکڑنے کے ہینڈل.glb,workspace/mars-3d-elements/claude-final3-20261230/Mars_Rocket_Interior_3_Models/ladder_handles/ladder_handles.glb,4999532,5.0,107556
+173,324,کیبلز، پائپ اور ہوا کے راستے,راکٹ کا اندرونی حصہ,173-کیبلز، پائپ اور ہوا کے راستے.glb,workspace/mars-3d-elements/claude-crafting-20261229/15-pipe.glb,14866448,14.866,79936
+174,325,آکسیجن اور ہوا صاف کرنے کا اندرونی نظام,راکٹ کا اندرونی حصہ,174-آکسیجن اور ہوا صاف کرنے کا اندرونی نظام.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/10_oxygen_extractor-vivid.glb,7811128,7.811,56958
+175,326,وارننگ بورڈ اور ہدایات کے نشانات,راکٹ کا اندرونی حصہ,175-وارننگ بورڈ اور ہدایات کے نشانات.glb,workspace/mars-3d-elements/rocket-interior-14/glb/14_buttons_warning_panel.glb,3467284,3.467,29704
+178,329,نیلا کرسٹل — توانائی,جمع کرنے والے وسائل,178-نیلا کرسٹل — توانائی.glb,workspace/mars-3d-elements/elements/blue-crystal/blue-crystal-claude.glb,20584300,20.584,267714
+179,330,نارنجی کرسٹل — ایندھن,جمع کرنے والے وسائل,179-نارنجی کرسٹل — ایندھن.glb,workspace/mars-3d-elements/elements/orange-crystal/orange-crystal-claude.glb,21079120,21.079,268050
+180,331,تانبے والی چٹان — توڑنے سے تانبا نکلے,جمع کرنے والے وسائل,180-تانبے والی چٹان — توڑنے سے تانبا نکلے.glb,workspace/mars-3d-elements/elements/copper-ore-rock/copper-ore-rock-claude.glb,33200368,33.2,629292
+181,332,جامنی کرسٹل — نایاب پرزے,جمع کرنے والے وسائل,181-جامنی کرسٹل — نایاب پرزے.glb,workspace/mars-3d-elements/elements/purple-crystal/purple-crystal-claude.glb,20900868,20.901,267966
+184,335,سنہرا کرسٹل — خاص راکٹ پرزہ,جمع کرنے والے وسائل,184-سنہرا کرسٹل — خاص راکٹ پرزہ.glb,workspace/mars-3d-elements/elements/golden-crystal/golden-crystal-claude.glb,21614472,21.614,269226
+185,336,گیس سلنڈر,مشینیں,185-گیس سلنڈر.glb,workspace/mars-3d-elements/claude-crafting-20261229/18-oxygen-cylinder.glb,10408680,10.409,44252
+186,337,کاک پٹ — چھت (اوپر),راکٹ کے اندرونی عناصر,186-کاک پٹ — چھت (اوپر).glb,workspace/mars-3d-elements/rocket-interior-14/glb/05_ceiling.glb,3719416,3.719,50036
+187,338,کاک پٹ — بائیں سائیڈ (دروازہ),راکٹ کے اندرونی عناصر,187-کاک پٹ — بائیں سائیڈ (دروازہ).glb,workspace/mars-3d-elements/rocket-interior-14/glb/02_left_door_section.glb,4958464,4.958,40464
+188,339,کاک پٹ — فرش (نیچے),راکٹ کے اندرونی عناصر,188-کاک پٹ — فرش (نیچے).glb,workspace/mars-3d-elements/rocket-interior-14/glb/06_floor.glb,3981704,3.982,35812
+189,340,کاک پٹ — دائیں سائیڈ (بستر),راکٹ کے اندرونی عناصر,189-کاک پٹ — دائیں سائیڈ (بستر).glb,workspace/mars-3d-elements/rocket-interior-14/glb/03_right_bed_section.glb,5231544,5.232,36244
+190,341,کاک پٹ — بیک سائیڈ (انجن دیوار),راکٹ کے اندرونی عناصر,190-کاک پٹ — بیک سائیڈ (انجن دیوار).glb,workspace/mars-3d-elements/rocket-interior-14/glb/04_rear_engine_wall.glb,7704912,7.705,107292
+193,344,بیج کا پیکٹ,کرافٹنگ وسائل,193-بیج کا پیکٹ.glb,workspace/mars-3d-elements/claude-crafting-20261229/20-seed-packet.glb,8491772,8.492,82760
+194,345,لیزر گن — قسم 1,ہتھیار,194-لیزر گن — قسم 1.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/02_laser_gun_type_1-vivid.glb,4224116,4.224,29027
+195,346,لیزر گن — قسم 2,ہتھیار,195-لیزر گن — قسم 2.glb,workspace/mars-3d-elements/blender-vivid-remaining10-20261229/03_laser_gun_type_2-vivid.glb,6279436,6.279,45631
+196,347,ایلین گارڈ,کردار اور ایلینز,196-ایلین گارڈ.glb,workspace/mars-3d-elements/claude-characters-6/03_alien_guard.glb,40620948,40.621,188344
+197,348,ایلین ورکر,کردار اور ایلینز,197-ایلین ورکر.glb,workspace/mars-3d-elements/claude-set1-20261230/models/2_alien_worker.glb,26622672,26.623,545392
+198,359,ایلین چمکتا ستون,ایلین بیس,198-ایلین چمکتا ستون.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/02_alien_glowing_pillar.glb,8567372,8.567,216916
+199,360,ایلین انڈا پوڈ,ایلین بیس,199-ایلین انڈا پوڈ.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/05_alien_egg_pod.glb,12824964,12.825,385266
+200,361,ایلین کنٹرول روم,ایلین بیس,200-ایلین کنٹرول روم.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/03_alien_control_room.glb,11939404,11.939,305843
+201,362,ایلین بیس قسم 2 داخلی راستہ,ایلین بیس,201-ایلین بیس قسم 2 داخلی راستہ.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/01_alien_base_type2_entrance.glb,12519960,12.52,348333
+202,363,ایلین ہتھیار مشین,ایلین بیس,202-ایلین ہتھیار مشین.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/04_alien_weapon_machine.glb,9332484,9.332,244838
+203,364,مریخ کی سرنگ,مریخ قدرتی,203-مریخ کی سرنگ.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/07_mars_tunnel.glb,21573680,21.574,562742
+204,365,مٹی والی چٹان,مریخ قدرتی,204-مٹی والی چٹان.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/09_dust_rock.glb,3450784,3.451,88104
+205,366,لاوا کی دراڑیں,مریخ قدرتی,205-لاوا کی دراڑیں.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/08_lava_crack.glb,4357104,4.357,117062
+206,367,مریخ کا پل,مریخ قدرتی,206-مریخ کا پل.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/06_mars_bridge.glb,10308480,10.308,249652
+207,368,شہابی پتھر,مریخ قدرتی,207-شہابی پتھر.glb,workspace/mars-3d-elements/claude-next10b-20261229/models/10_meteor_rock.glb,2587508,2.588,65848
+208,369,ایلین بیس قسم 4,ایلین بیس,208-ایلین بیس قسم 4.glb,workspace/mars-3d-elements/claude-next5-20261229/mars_game_models/01_alien_base_type4/alien_base_type4.glb,22293252,22.293,410596
+209,370,مریخ خاموش آتش فشاں,مریخ قدرتی,209-مریخ خاموش آتش فشاں.glb,workspace/mars-3d-elements/claude-next5-20261229/mars_game_models/04_mars_volcano/mars_volcano.glb,5903208,5.903,97120
+210,371,مریخ قدیم دروازہ,مریخ قدرتی,210-مریخ قدیم دروازہ.glb,workspace/mars-3d-elements/claude-next5-20261229/mars_game_models/05_mars_ancient_gate/mars_ancient_gate.glb,10218816,10.219,225596
+211,372,ایلین کرسٹل تخت,ایلین بیس,211-ایلین کرسٹل تخت.glb,workspace/mars-3d-elements/claude-next5-20261229/mars_game_models/02_alien_crystal_throne/alien_crystal_throne.glb,15161348,15.161,229944
+212,373,مریخ برف غار,مریخ قدرتی,212-مریخ برف غار.glb,workspace/mars-3d-elements/claude-next5-20261229/mars_game_models/03_mars_ice_cave/mars_ice_cave.glb,34007152,34.007,397034
+214,375,ایلین کرسٹل پل,ایلین بیس اور مریخ,214-ایلین کرسٹل پل.glb,workspace/mars-3d-elements/claude-next5b-20261229/glb/02_alien_crystal_bridge.glb,13134980,13.135,119160
+215,376,مریخ زیر زمین داخلی راستہ,ایلین بیس اور مریخ,215-مریخ زیر زمین داخلی راستہ.glb,workspace/mars-3d-elements/claude-next5b-20261229/glb/04_mars_underground_entrance.glb,74070760,74.071,719693
+216,377,ایلین بیس قسم 5,ایلین بیس اور مریخ,216-ایلین بیس قسم 5.glb,workspace/mars-3d-elements/claude-next5b-20261229/glb/01_alien_base_type5.glb,28972108,28.972,290657
+217,378,مریخ قدیم مجسمہ,ایلین بیس اور مریخ,217-مریخ قدیم مجسمہ.glb,workspace/mars-3d-elements/claude-next5b-20261229/glb/05_mars_ancient_statue.glb,50395432,50.395,506322
+218,379,مریخ چٹانی مینار,مریخ قدرتی,218-مریخ چٹانی مینار.glb,workspace/mars-3d-elements/claude-part12-20261229/Mars_Survival_3D/models/01_mars_rock_spire.glb,6866828,6.867,71389
+219,380,ایلین پاور پلانٹ,ایلین بیس,219-ایلین پاور پلانٹ.glb,workspace/mars-3d-elements/claude-part12-20261229/Mars_Survival_3D/models/05_alien_power_plant.glb,8258800,8.259,90526
+220,381,ایلین کرسٹل محراب,ایلین بیس,220-ایلین کرسٹل محراب.glb,workspace/mars-3d-elements/claude-part12-20261229/Mars_Survival_3D/models/03_alien_crystal_arch.glb,7245568,7.246,64970
+221,382,مریخ برف جھیل,مریخ قدرتی,221-مریخ برف جھیل.glb,workspace/mars-3d-elements/claude-part12-20261229/Mars_Survival_3D/models/02_mars_ice_lake.glb,8076808,8.077,98690
+222,383,مریخ قدیم مینار,مریخ قدرتی,222-مریخ قدیم مینار.glb,workspace/mars-3d-elements/claude-part12-20261229/Mars_Survival_3D/models/04_mars_ancient_tower.glb,9310956,9.311,88254
+223,384,خوراک ذخیرہ کریٹ,ضروری آلات,223-خوراک ذخیرہ کریٹ.glb,workspace/mars-3d-elements/claude-mars-kit-20261229/Mars_Kit_3D/models/04_food_storage.glb,7510460,7.51,168004
+224,385,راکٹ مرمت ٹول کٹ,ضروری آلات,224-راکٹ مرمت ٹول کٹ.glb,workspace/mars-3d-elements/claude-equipment10-v2-20261230/models/01_rocket_repair_parts.glb,7308564,7.309,160444
+225,386,فائرنگ روبوٹ,دفاع اور بقا,225-فائرنگ روبوٹ.glb,workspace/mars-3d-elements/claude-set2-20261231/models/firing_robot.glb,13481168,13.481,247944
+226,387,پانی صاف کرنے والی مشین,دفاع اور بقا,226-پانی صاف کرنے والی مشین.glb,workspace/mars-3d-elements/claude-equipment10-v2-20261230/models/06_water_purifier.glb,8246920,8.247,179182
+227,388,دفاعی دیوار,دفاع اور بقا,227-دفاعی دیوار.glb,workspace/mars-3d-elements/claude-defense5-20261229/Mars_Survival_3D/01_defense_wall/01_defense_wall.glb,3229272,3.229,31676
+228,389,دفاعی ٹاور,دفاع اور بقا,228-دفاعی ٹاور.glb,workspace/mars-3d-elements/claude-defense5-20261229/Mars_Survival_3D/02_defense_tower/02_defense_tower.glb,3347884,3.348,30102
+229,390,آکسیجن پلانٹ,دفاع اور بقا,229-آکسیجن پلانٹ.glb,workspace/mars-3d-elements/claude-defense5-20261229/Mars_Survival_3D/04_oxygen_plant/04_oxygen_plant.glb,3955140,3.955,45474
+230,391,سولر بیٹری,بیس اور رہائش,230-سولر بیٹری.glb,workspace/mars-3d-elements/claude-gear3-20261229/mars_gear_3d/models_glb_HD/03_solar_battery.glb,11093516,11.094,211390
+231,392,خلائی ہیلمٹ,گاڑیاں، اوزار اور ہتھیار,231-خلائی ہیلمٹ.glb,workspace/mars-3d-elements/claude-helmet5-20261229/01_helmet/01_helmet.glb,5599892,5.6,174154
+232,393,ایلین جال,دفاع اور بقا,232-ایلین جال.glb,workspace/mars-3d-elements/claude-helmet5-20261229/03_alien_trap/03_alien_trap.glb,3574824,3.575,65860
+233,394,ایلین بیس — قسم 3,ایلین بیس اور مریخ,233-ایلین بیس — قسم 3.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/01_alien_base_type3.glb,6764436,6.764,122946
+234,395,ایلین اسٹوریج پوڈ,ایلین بیس اور مریخ,234-ایلین اسٹوریج پوڈ.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/04_alien_storage_pod.glb,4565324,4.565,106907
+235,396,ایلین لیبارٹری,ایلین بیس اور مریخ,235-ایلین لیبارٹری.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/03_alien_laboratory.glb,5235764,5.236,90867
+236,397,ایلین کرسٹل گیٹ,ایلین بیس اور مریخ,236-ایلین کرسٹل گیٹ.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/02_alien_crystal_gate.glb,8285672,8.286,100882
+237,398,مریخی چٹان,ایلین بیس اور مریخ,237-مریخی چٹان.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/06_mars_cliff.glb,13148260,13.148,137636
+238,399,ایلین پاور کور,ایلین بیس اور مریخ,238-ایلین پاور کور.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/05_alien_power_core.glb,3457148,3.457,67020
+239,400,مریخی وادی,ایلین بیس اور مریخ,239-مریخی وادی.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/07_mars_canyon.glb,9450096,9.45,109505
+241,402,نمک کا میدان,ایلین بیس اور مریخ,241-نمک کا میدان.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/09_mars_salt_flat.glb,9634184,9.634,138673
+242,403,قدیم کھنڈر,ایلین بیس اور مریخ,242-قدیم کھنڈر.glb,workspace/mars-3d-elements/claude-next10c-20261229/Mars_3D_Assets/01_Models_GLB/10_mars_ancient_ruin.glb,10501928,10.502,112288
+243,555,سپاہی,کردار اور ایلینز,243-سپاہی.glb,workspace/mars-3d-elements/claude-control-soldier-20261230/mars_soldier/models_glb/01_soldier_game.glb,8431292,8.431,51520
