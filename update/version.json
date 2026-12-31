@@ -1,0 +1,23 @@
+{
+ "version": 21,
+ "name": "2.1",
+ "files": [
+  "index.html",
+  "js/alien-bases.js",
+  "js/aliens-plus.js",
+  "js/controls.js",
+  "js/crafting.js",
+  "js/elements-data.js",
+  "js/elements197.js",
+  "js/gameplay.js",
+  "js/interior-controls.js",
+  "js/interior.js",
+  "js/natural-sounds.js",
+  "js/polish.js",
+  "js/story.js",
+  "js/survival.js",
+  "js/systems.js",
+  "js/world-expansion.js",
+  "js/world-graphics.js"
+ ]
+}
