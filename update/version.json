@@ -19,5 +19,8 @@
   "js/systems.js",
   "js/world-expansion.js",
   "js/world-graphics.js"
- ]
+ ],
+ "base": 3,
+ "url": "https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/update/patch-v4.pck",
+ "sha256": "459c52deb8516c382f3d574009c2cd9b7578c405084cc939920d470997d2859d"
 }
