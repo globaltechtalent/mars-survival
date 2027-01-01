@@ -1,7 +1,8 @@
 {
- "version": 22,
- "name": "4.1-audit",
+ "version": 23,
+ "name": "4.2-fix",
  "base": 3,
- "url": "https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/update/patch-v5.pck",
- "sha256": "78a8a687384f4fed5949d0d4f2eeb6c2fd57a5b13bb256bbff9dcef840e8912a"
+ "url": "https://raw.githubusercontent.com/globaltechtalent/mars-survival/main/update/patch-v6.pck",
+ "sha256": "35eea9229b4f24621384d78b17530be3207ddd66113b287d9e90c7b4c92e752f",
+ "size": 25184
 }
